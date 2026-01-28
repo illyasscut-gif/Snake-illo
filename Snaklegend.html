@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لعبة الأفعى للهاتف - تصميم أفقي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            height: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px;
+        }
+        
+        /* الجانب الأيسر - لوحة اللعبة */
+        .game-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 65%;
+        }
+        
+        header {
+            text-align: center;
+            width: 100%;
+            padding: 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            color: #00ff9d;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .subtitle {
+            color: #a0a0c0;
+            font-size: 1rem;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-box {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0c0;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff9d;
+        }
+        
+        .game-container {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            min-height: 300px;
+        }
+        
+        canvas {
+            background-color: #0f3460;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* الجانب الأيمن - التحكم والإعدادات */
+        .control-side {
+            flex: 1;
+            max-width: 35%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .action-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #00ff9d, #00b368);
+            color: #003320;
+        }
+        
+        .pause-btn {
+            background: linear-gradient(135deg, #ffd166, #ff9e00);
+            color: #663800;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #ef476f, #c1121f);
+            color: white;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+        }
+        
+        .instructions h3 {
+            color: #00ff9d;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        
+        .instructions ul {
+            padding-right: 20px;
+            color: #a0a0c0;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* النوافذ المنبثقة */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            text-align: center;
+            padding: 20px;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: contentSlideIn 0.5s ease-out;
+        }
+        
+        @keyframes contentSlideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal h2 {
+            color: #00ff9d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+        }
+        
+        .modal p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .modal-score {
+            font-size: 3.5rem;
+            color: #00ff9d;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.7);
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, #00ff9d, #00b368);
+            color: #003320;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 157, 0.5);
+        }
+        
+        .modal-btn:active {
+            transform: translateY(1px);
+        }
+        
+        /* نافذة الفوز */
+        .win-modal h2 {
+            color: #ffd166;
+            text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+        }
+        
+        .win-modal .modal-score {
+            color: #ffd166;
+            text-shadow: 0 0 20px rgba(255, 209, 102, 0.7);
+        }
+        
+        /* شاشة نهاية اللعبة داخل اللوحة */
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            border-radius: 15px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .game-over h2 {
+            color: #ef476f;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(239, 71, 111, 0.5);
+        }
+        
+        .game-over p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .game-over .final-score {
+            font-size: 3rem;
+            color: #00ff9d;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* تلميح السحب */
+        .swipe-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            display: none;
+        }
+        
+        /* تعديلات للشاشات الصغيرة */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                max-height: 100vh;
+                overflow-y: auto;
+                padding-bottom: 20px;
+            }
+            
+            .game-side {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            .control-side {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .control-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 1.6rem;
+            }
+            
+            .action-btn {
+                font-size: 1rem;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                gap: 10px;
+            }
+            
+            .game-container {
+                max-height: 350px;
+            }
+            
+            .instructions {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* تحسينات للشاشات الأفقية */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .container {
+                gap: 10px;
+            }
+            
+            header {
+                padding: 10px;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .stat-box {
+                padding: 8px;
+            }
+            
+            .stat-value {
+                font-size: 1.3rem;
+            }
+            
+            .instructions {
+                display: none;
+            }
+        }
+        
+        /* تنسيق النوافذ على الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            .modal-content {
+                padding: 25px;
+            }
+            
+            .modal h2 {
+                font-size: 2rem;
+            }
+            
+            .modal p {
+                font-size: 1rem;
+            }
+            
+            .modal-score {
+                font-size: 2.5rem;
+            }
+            
+            .modal-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 255, 157, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثير الجسيمات المتحركة -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- الجانب الأيسر: لوحة اللعبة والمعلومات -->
+        <div class="game-side">
+            <header>
+                <h1><i class="fas fa-snake"></i> لعبة الأفعى - الإصدار الأفقي</h1>
+                <p class="subtitle">تحكم كامل باللمس - تصميم احترافي للهواتف</p>
+            </header>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-label">النقاط</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">الرقم القياسي</div>
+                    <div class="stat-value" id="high-score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">الطول</div>
+                    <div class="stat-value" id="length">3</div>
+                </div>
+            </div>
+            
+            <div class="game-container">
+                <canvas id="gameCanvas"></canvas>
+                <div class="game-over" id="gameOver">
+                    <h2>انتهت اللعبة!</h2>
+                    <p>لقد خسرت! حاول مرة أخرى</p>
+                    <div class="final-score" id="finalScore">0</div>
+                </div>
+                <div class="swipe-hint" id="swipeHint">يمكنك التحريك بالإصبع</div>
+            </div>
+        </div>
+        
+        <!-- الجانب الأيمن: التحكم والإعدادات -->
+        <div class="control-side">
+            <div class="controls">
+                <h3 style="color: #00ff9d; margin-bottom: 15px; text-align: center;">أزرار التحكم</h3>
+                <div class="control-row">
+                    <div class="control-btn" id="upBtn">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <div class="control-btn" id="leftBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                    <div class="control-btn" id="downBtn">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="control-btn" id="rightBtn">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn start-btn" id="startBtn">
+                    <i class="fas fa-play"></i> بدء اللعبة
+                </button>
+                <button class="action-btn pause-btn" id="pauseBtn">
+                    <i class="fas fa-pause"></i> توقيف مؤقت
+                </button>
+                <button class="action-btn restart-btn" id="restartBtn">
+                    <i class="fas fa-redo"></i> إعادة التشغيل
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> كيفية اللعب</h3>
+                <ul>
+                    <li>استخدم أزرار الأسهم للتحكم في حركة الأفعى</li>
+                    <li>يمكنك أيضًا التحكم بالإصبع عن طريق السحب على الشاشة</li>
+                    <li>كلما أكلت الطعام الأحمر يزداد طول الأفعى ونقاطك</li>
+                    <li>تجنب الاصطدام بنفسك أو بحواف اللعبة</li>
+                    <li>الهدف هو الحصول على أكبر عدد من النقاط</li>
+                    <li>يمكنك التوقف أو إعادة اللعبة في أي وقت</li>
+                    <li>إذا وصلت إلى 100 نقطة، ستفوز باللعبة!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- النوافذ المنبثقة -->
+    
+    <!-- نافذة البداية -->
+    <div class="modal" id="startModal" style="display: flex;">
+        <div class="modal-content">
+            <h2><i class="fas fa-gamepad"></i> مرحباً في لعبة الأفعى!</h2>
+            <p>لعبة الأفعى الكلاسيكية بتصميم حديث للهواتف الذكية. تحكم بالأفعى وجمع الطعام لتزيد طولك ونقاطك.</p>
+            <div style="background: rgba(0, 255, 157, 0.1); padding: 15px; border-radius: 10px; margin: 20px 0;">
+                <h3 style="color: #00ff9d; margin-bottom: 10px;">الهدف من اللعبة</h3>
+                <p>اجمع أكبر قدر من الطعام وتجنب الاصطدام بجسمك أو حواف اللعبة.</p>
+            </div>
+            <button class="modal-btn" id="startGameBtn">
+                <i class="fas fa-play"></i> ابدأ اللعب الآن
+            </button>
+        </div>
+    </div>
+    
+    <!-- نافذة الفوز -->
+    <div class="modal win-modal" id="winModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> تهانينا! لقد فزت!</h2>
+            <p>لقد نجحت في الوصول إلى 100 نقطة وأصبحت أفعى أسطورية!</p>
+            <div class="modal-score" id="winScore">100</div>
+            <p>يمكنك الاستمرار في اللعب لجمع المزيد من النقاط وتحطيم رقمك القياسي.</p>
+            <button class="modal-btn" id="continueBtn">
+                <i class="fas fa-forward"></i> استمر في اللعب
+            </button>
+            <button class="modal-btn" style="background: linear-gradient(135deg, #ef476f, #c1121f); margin-top: 10px;" id="restartFromWinBtn">
+                <i class="fas fa-redo"></i> إعادة تشغيل
+            </button>
+        </div>
+    </div>
+    
+    <!-- نافذة الخسارة -->
+    <div class="modal" id="loseModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-times-circle"></i> لقد خسرت!</h2>
+            <p>للأسف، لقد اصطدمت بنفسك أو بحافة اللعبة. حاول مرة أخرى!</p>
+            <div class="modal-score" id="loseScore">0</div>
+            <p>الرقم القياسي الحالي: <span id="loseHighScore">0</span></p>
+            <button class="modal-btn" id="restartFromLoseBtn">
+                <i class="fas fa-redo"></i> حاول مرة أخرى
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // العناصر الرئيسية
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const highScoreElement = document.getElementById('high-score');
+        const lengthElement = document.getElementById('length');
+        const gameOverScreen = document.getElementById('gameOver');
+        const finalScoreElement = document.getElementById('finalScore');
+        const swipeHint = document.getElementById('swipeHint');
+        
+        // أزرار التحكم
+        const upBtn = document.getElementById('upBtn');
+        const downBtn = document.getElementById('downBtn');
+        const leftBtn = document.getElementById('leftBtn');
+        const rightBtn = document.getElementById('rightBtn');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        
+        // النوافذ المنبثقة
+        const startModal = document.getElementById('startModal');
+        const winModal = document.getElementById('winModal');
+        const loseModal = document.getElementById('loseModal');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const restartFromWinBtn = document.getElementById('restartFromWinBtn');
+        const restartFromLoseBtn = document.getElementById('restartFromLoseBtn');
+        const winScoreElement = document.getElementById('winScore');
+        const loseScoreElement = document.getElementById('loseScore');
+        const loseHighScoreElement = document.getElementById('loseHighScore');
+        
+        // إعدادات اللعبة
+        const gridSize = 25;
+        let snake = [];
+        let food = {};
+        let direction = 'right';
+        let nextDirection = 'right';
+        let gameSpeed = 120; // ملي ثانية بين كل حركة
+        let score = 0;
+        let highScore = localStorage.getItem('snakeHighScore') || 0;
+        let gameRunning = false;
+        let gameLoop;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let winCondition = 100; // النقاط المطلوبة للفوز
+        
+        // إنشاء جسيمات الخلفية
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            particlesContainer.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // مواضع عشوائية
+                const left = Math.random() * 100;
+                const animationDelay = Math.random() * 15;
+                const animationDuration = 10 + Math.random() * 20;
+                const size = 2 + Math.random() * 3;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // تعيين حجم لوحة الرسم
+        function resizeCanvas() {
+            const container = document.querySelector('.game-container');
+            const size = Math.min(container.clientWidth, container.clientHeight);
+            canvas.width = size;
+            canvas.height = size;
+            
+            // إظهار تلميح السحب على الشاشات الصغيرة
+            if (window.innerWidth <= 900) {
+                swipeHint.style.display = 'block';
+            }
+            
+            // إعادة الرسم إذا كانت اللعبة تعمل
+            if (gameRunning) {
+                draw();
+            }
+        }
+        
+        // تهيئة اللعبة
+        function initGame() {
+            // تعيين الأفعى الابتدائية
+            snake = [
+                {x: 5, y: 10},
+                {x: 4, y: 10},
+                {x: 3, y: 10}
+            ];
+            
+            // توليد الطعام الأول
+            generateFood();
+            
+            // تعيين الاتجاه الابتدائي
+            direction = 'right';
+            nextDirection = 'right';
+            
+            // إعادة تعيين النقاط
+            score = 0;
+            updateScore();
+            
+            // إخفاء شاشة نهاية اللعبة
+            gameOverScreen.style.display = 'none';
+            
+            // تعيين الرقم القياسي
+            highScoreElement.textContent = highScore;
+            
+            // إعادة الرسم
+            draw();
+        }
+        
+        // توليد الطعام في مكان عشوائي
+        function generateFood() {
+            const gridWidth = Math.floor(canvas.width / gridSize);
+            const gridHeight = Math.floor(canvas.height / gridSize);
+            
+            // إنشاء طعام في مكان عشوائي
+            food = {
+                x: Math.floor(Math.random() * gridWidth),
+                y: Math.floor(Math.random() * gridHeight)
+            };
+            
+            // التأكد من أن الطعام لا يظهر على جسم الأفعى
+            for (let segment of snake) {
+                if (segment.x === food.x && segment.y === food.y) {
+                    return generateFood(); // إعادة المحاولة
+                }
+            }
+        }
+        
+        // رسم عناصر اللعبة
+        function draw() {
+            // مسح اللوحة
+            ctx.fillStyle = '#0f3460';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // رسم الشبكة
+            drawGrid();
+            
+            // رسم الأفعى
+            drawSnake();
+            
+            // رسم الطعام
+            drawFood();
+        }
+        
+        // رسم شبكة الخلفية
+        function drawGrid() {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 1;
+            
+            // الخطوط الرأسية
+            for (let x = 0; x <= canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // الخطوط الأفقية
+            for (let y = 0; y <= canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+        
+        // رسم الأفعى
+        function drawSnake() {
+            // رسم كل جزء من الأفعى
+            for (let i = 0; i < snake.length; i++) {
+                const segment = snake[i];
+                
+                // تدرج اللون من الفاتح إلى الغامق
+                const colorValue = 200 - (i * 10);
+                ctx.fillStyle = i === 0 ? '#00ff9d' : `rgb(0, ${colorValue}, 100)`;
+                
+                // رسم جزء الأفعى
+                ctx.fillRect(
+                    segment.x * gridSize, 
+                    segment.y * gridSize, 
+                    gridSize - 1, 
+                    gridSize - 1
+                );
+                
+                // رسم حدود للأجزاء
+                ctx.strokeStyle = '#003320';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(
+                    segment.x * gridSize, 
+                    segment.y * gridSize, 
+                    gridSize - 1, 
+                    gridSize - 1
+                );
+                
+                // رسم العيون للرأس
+                if (i === 0) {
+                    ctx.fillStyle = '#000';
+                    
+                    // تحديد موقع العيون بناءً على الاتجاه
+                    let eye1X, eye1Y, eye2X, eye2Y;
+                    
+                    if (direction === 'right') {
+                        eye1X = segment.x * gridSize + gridSize - 6;
+                        eye1Y = segment.y * gridSize + 5;
+                        eye2X = segment.x * gridSize + gridSize - 6;
+                        eye2Y = segment.y * gridSize + gridSize - 8;
+                    } else if (direction === 'left') {
+                        eye1X = segment.x * gridSize + 4;
+                        eye1Y = segment.y * gridSize + 5;
+                        eye2X = segment.x * gridSize + 4;
+                        eye2Y = segment.y * gridSize + gridSize - 8;
+                    } else if (direction === 'up') {
+                        eye1X = segment.x * gridSize + 5;
+                        eye1Y = segment.y * gridSize + 4;
+                        eye2X = segment.x * gridSize + gridSize - 8;
+                        eye2Y = segment.y * gridSize + 4;
+                    } else { // down
+                        eye1X = segment.x * gridSize + 5;
+                        eye1Y = segment.y * gridSize + gridSize - 6;
+                        eye2X = segment.x * gridSize + gridSize - 8;
+                        eye2Y = segment.y * gridSize + gridSize - 6;
+                    }
+                    
+                    // رسم العيون
+                    ctx.beginPath();
+                    ctx.arc(eye1X, eye1Y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.beginPath();
+                    ctx.arc(eye2X, eye2Y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+        
+        // رسم الطعام
+        function drawFood() {
+            // تأثير توهج للطعام
+            ctx.shadowColor = '#ff4757';
+            ctx.shadowBlur = 10;
+            
+            // رسم الطعام كتفاحة
+            const centerX = food.x * gridSize + gridSize / 2;
+            const centerY = food.y * gridSize + gridSize / 2;
+            const radius = gridSize / 2 - 2;
+            
+            // جسم التفاحة
+            ctx.fillStyle = '#ff4757';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // إزالة تأثير التوهج
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            
+            // تفاصيل التفاحة
+            ctx.fillStyle = '#8b0000';
+            ctx.beginPath();
+            ctx.arc(centerX - 3, centerY - 3, 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // ساق التفاحة
+            ctx.fillStyle = '#8b4513';
+            ctx.fillRect(centerX - 1, centerY - radius - 3, 2, 5);
+        }
+        
+        // تحديث حالة اللعبة
+        function update() {
+            // تحديث الاتجاه
+            direction = nextDirection;
+            
+            // حساب موضع الرأس الجديد
+            const head = {...snake[0]};
+            
+            switch(direction) {
+                case 'up':
+                    head.y -= 1;
+                    break;
+                case 'down':
+                    head.y += 1;
+                    break;
+                case 'left':
+                    head.x -= 1;
+                    break;
+                case 'right':
+                    head.x += 1;
+                    break;
+            }
+            
+            // التحقق من الاصطدام بالحواف
+            const gridWidth = Math.floor(canvas.width / gridSize);
+            const gridHeight = Math.floor(canvas.height / gridSize);
+            
+            if (
+                head.x < 0 || 
+                head.x >= gridWidth || 
+                head.y < 0 || 
+                head.y >= gridHeight
+            ) {
+                loseGame();
+                return;
+            }
+            
+            // التحقق من الاصطدام بالنفس
+            for (let segment of snake) {
+                if (segment.x === head.x && segment.y === head.y) {
+                    loseGame();
+                    return;
+                }
+            }
+            
+            // إضافة الرأس الجديدة
+            snake.unshift(head);
+            
+            // التحققإذا أكلت الأفعى الطعام
+            if (head.x === food.x && head.y === food.y) {
+                // زيادة النقاط
+                score += 10;
+                updateScore();
+                
+                // التحقق من الفوز
+                if (score >= winCondition) {
+                    winGame();
+                    return;
+                }
+                
+                // زيادة السرعة قليلاً كل 50 نقطة
+                if (score % 50 === 0 && gameSpeed > 70) {
+                    gameSpeed -= 5;
+                    clearInterval(gameLoop);
+                    gameLoop = setInterval(update, gameSpeed);
+                }
+                
+                // توليد طعام جديد
+                generateFood();
+            } else {
+                // إذا لم تأكل الطعام، إزالة الذيل
+                snake.pop();
+            }
+            
+            // إعادة الرسم
+            draw();
+        }
+        
+        // تحديث النقاط وعرضها
+        function updateScore() {
+            scoreElement.textContent = score;
+            lengthElement.textContent = snake.length;
+            
+            // تحديث الرقم القياسي
+            if (score > highScore) {
+                highScore = score;
+                highScoreElement.textContent = highScore;
+                localStorage.setItem('snakeHighScore', highScore);
+            }
+        }
+        
+        // الفوز باللعبة
+        function winGame() {
+            gameRunning = false;
+            clearInterval(gameLoop);
+            
+            // عرض نافذة الفوز
+            winScoreElement.textContent = score;
+            winModal.style.display = 'flex';
+            
+            // تغيير نص زر البداية
+            startBtn.innerHTML = '<i class="fas fa-play"></i> بدء اللعبة';
+        }
+        
+        // الخسارة في اللعبة
+        function loseGame() {
+            gameRunning = false;
+            clearInterval(gameLoop);
+            
+            // عرض شاشة نهاية اللعبة داخل اللوحة
+            finalScoreElement.textContent = score;
+            gameOverScreen.style.display = 'flex';
+            
+            // عرض نافذة الخسارة
+            loseScoreElement.textContent = score;
+            loseHighScoreElement.textContent = highScore;
+            loseModal.style.display = 'flex';
+            
+            // تغيير نص زر البداية
+            startBtn.innerHTML = '<i class="fas fa-play"></i> بدء اللعبة';
+        }
+        
+        // بدء اللعبة
+        function startGame() {
+            if (gameRunning) return;
+            
+            // إخفاء نافذة البداية إذا كانت ظاهرة
+            startModal.style.display = 'none';
+            
+            gameRunning = true;
+            gameLoop = setInterval(update, gameSpeed);
+            
+            // تغيير نص زر البداية
+            startBtn.innerHTML = '<i class="fas fa-play"></i> اللعبة تعمل';
+            
+            // إعادة الرسم
+            draw();
+        }
+        
+        // إيقاف اللعبة مؤقتًا
+        function pauseGame() {
+            if (!gameRunning) return;
+            
+            gameRunning = false;
+            clearInterval(gameLoop);
+            
+            // تغيير نص زر البداية
+            startBtn.innerHTML = '<i class="fas fa-play"></i> استئناف اللعبة';
+        }
+        
+        // إعادة تشغيل اللعبة
+        function restartGame() {
+            gameRunning = false;
+            clearInterval(gameLoop);
+            initGame();
+            
+            // إخفاء النوافذ المنبثقة
+            winModal.style.display = 'none';
+            loseModal.style.display = 'none';
+            
+            // تغيير نص زر البداية
+            startBtn.innerHTML = '<i class="fas fa-play"></i> بدء اللعبة';
+        }
+        
+        // التحكم بالسحب بالإصبع
+        function handleTouchStart(e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }
+        
+        function handleTouchMove(e) {
+            if (!touchStartX || !touchStartY || !gameRunning) return;
+            
+            const touchEndX = e.touches[0].clientX;
+            const touchEndY = e.touches[0].clientY;
+            
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+            
+            // تحديد الاتجاه بناءً على أكبر حركة
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                // حركة أفقية
+                if (diffX > 0 && direction !== 'right') {
+                    nextDirection = 'left';
+                } else if (diffX < 0 && direction !== 'left') {
+                    nextDirection = 'right';
+                }
+            } else {
+                // حركة رأسية
+                if (diffY > 0 && direction !== 'down') {
+                    nextDirection = 'up';
+                } else if (diffY < 0 && direction !== 'up') {
+                    nextDirection = 'down';
+                }
+            }
+            
+            // إعادة تعيين نقاط البداية
+            touchStartX = touchEndX;
+            touchStartY = touchEndY;
+        }
+        
+        // إعداد عناصر التحكم
+        function setupControls() {
+            // أزرار الاتجاهات
+            upBtn.addEventListener('click', () => {
+                if (direction !== 'down') nextDirection = 'up';
+            });
+            
+            downBtn.addEventListener('click', () => {
+                if (direction !== 'up') nextDirection = 'down';
+            });
+            
+            leftBtn.addEventListener('click', () => {
+                if (direction !== 'right') nextDirection = 'left';
+            });
+            
+            rightBtn.addEventListener('click', () => {
+                if (direction !== 'left') nextDirection = 'right';
+            });
+            
+            // أزرار التحكم الرئيسية
+            startBtn.addEventListener('click', startGame);
+            pauseBtn.addEventListener('click', pauseGame);
+            restartBtn.addEventListener('click', restartGame);
+            
+            // أزرار النوافذ المنبثقة
+            startGameBtn.addEventListener('click', startGame);
+            continueBtn.addEventListener('click', () => {
+                winModal.style.display = 'none';
+                startGame();
+            });
+            restartFromWinBtn.addEventListener('click', restartGame);
+            restartFromLoseBtn.addEventListener('click', restartGame);
+            
+            // التحكم بالسحب
+            canvas.addEventListener('touchstart', handleTouchStart, {passive: true});
+            canvas.addEventListener('touchmove', handleTouchMove, {passive: true});
+            
+            // التحكم بلوحة المفاتيح للاختبار على الحاسوب
+            document.addEventListener('keydown', (e) => {
+                if (!gameRunning && e.key !== ' ') return;
+                
+                switch(e.key) {
+                    case 'ArrowUp':
+                    case 'w':
+                    case 'W':
+                        if (direction !== 'down') nextDirection = 'up';
+                        break;
+                    case 'ArrowDown':
+                    case 's':
+                    case 'S':
+                        if (direction !== 'up') nextDirection = 'down';
+                        break;
+                    case 'ArrowLeft':
+                    case 'a':
+                    case 'A':
+                        if (direction !== 'right') nextDirection = 'left';
+                        break;
+                    case 'ArrowRight':
+                    case 'd':
+                    case 'D':
+                        if (direction !== 'left') nextDirection = 'right';
+                        break;
+                    case ' ':
+                        if (gameRunning) {
+                            pauseGame();
+                        } else {
+                            startGame();
+                        }
+                        break;
+                }
+            });
+        }
+        
+        // تهيئة اللعبة عند تحميل الصفحة
+        window.addEventListener('load', () => {
+            createParticles();
+            resizeCanvas();
+            initGame();
+            setupControls();
+            
+            // عرض الرقم القياسي المخزن
+            highScoreElement.textContent = highScore;
+            
+            // إظهار نافذة البداية تلقائياً
+            startModal.style.display = 'flex';
+        });
+        
+        // إعادة ضبط حجم اللوحة عند تغيير حجم النافذة
+        window.addEventListener('resize', resizeCanvas);
+        
+        // منع سلوك السحب الافتراضي على الصفحة
+        document.addEventListener('touchmove', function(e) {
+            if (e.target === canvas) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
